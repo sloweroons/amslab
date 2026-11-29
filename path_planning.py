@@ -8,16 +8,15 @@ from amsagv.planning import Planning
 from itertools import tee
 
 
-
 def main():
     def handle_start_goal(msg):
         try:
             path = planning.find_path(msg.tags[0].tag.id, msg.tags[-1].tag.id)
 
             msg_path_tags = TagsStamped()
-            for tag in path:
+            for tag_id in path:
                 path_tag = TagStamped()
-                path_tag.tag.id = int(tag)
+                path_tag.tag.id = int(tag_id)
                 msg_path_tags.tags.append(path_tag)
             pub_path_tags.publish(msg_path_tags)
 
@@ -32,8 +31,6 @@ def main():
             pub_path_actions.publish(msg_path_actions)
         except AttributeError:
             print('Error! Something went wrong :(')
-
-
 
     rclpy.init()
     node = Node('path_planning')
@@ -55,8 +52,6 @@ def main():
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()
-
-
 
 if __name__ == '__main__':
     main()

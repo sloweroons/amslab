@@ -9,8 +9,6 @@ from math import pi, sin, cos, isnan
 from amsagv.agvapi import Agv, find_line_edges
 from amsagv.world import MTAG
 
-
-
 def main():
     tag = None
 
@@ -25,13 +23,14 @@ def main():
         # print(msg.line.left, msg.line.right)
 
         nonlocal vmax, err, Kp, vcmd
-        v, w = 0.0, 0.0            
+        v, w = 0.0, 0.0
+                 
 
         if isnan(msg.line.right):
             return
 
         v = vcmd
-        err = msg.line.right + offset
+        err = msg.line.right + follow_side * offset   # side we get from path planning (+1 for left, -1 for right)
         w = Kp * err
 
         print('(v = {:.4f}, w = {:.4f} | err = {:.4f} - {:.4f} {:.4f})'.format(v, w, err, msg.line.left, msg.line.right))

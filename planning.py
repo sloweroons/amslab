@@ -17,6 +17,8 @@ class Planning(object):
           path - An ordered list of tag IDs from start to goal, or an empty list
                  if no path is found.
         '''
+
+
         if start_id not in tag_map or goal_id not in tag_map:
             return []
 
@@ -88,11 +90,11 @@ class Planning(object):
                     continue
 
                 if index == 0:
-                    side = 1
+                    side = "left"
                 elif index == 2:
-                    side = -1
+                    side = "right"
                 else:
-                    side = 0
+                    side = "center"
 
                 actions.append((side, goal_id, neighbors[index + 1]))
                 break
